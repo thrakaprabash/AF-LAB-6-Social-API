@@ -1,0 +1,38 @@
+<section class="notice">
+  <strong>How to test quickly:</strong>
+  <ol>
+    <li>POST /api/auth/register with { "username": "alice", "password": "secret" }.</li>
+    <li>POST /api/auth/login to get a JWT.</li>
+    <li>Send the token as <code>Authorization: Bearer &lt;token&gt;</code> when creating, updating, or deleting posts.</li>
+    <li>GET /api/posts to see JSON with pagination. This page shows the same posts rendered via Handlebars.</li>
+  </ol>
+</section>
+
+{{#if posts.length}}
+  {{#each posts}}
+    <article class="card">
+      <h2>{{title}}</h2>
+      <p>{{content}}</p>
+      {{#if imageUrl}}
+        <img src="{{imageUrl}}" alt="Post image">
+      {{/if}}
+      <p class="meta">By {{author}} &bull; {{createdAt}}</p>
+    </article>
+  {{/each}}
+{{else}}
+  <p class="card">No posts yet. Create one via <code>POST /api/posts</code>.</p>
+{{/if}}
+
+<div class="pager">
+  {{#if hasPrev}}
+    <a href="/?page={{prevPage}}">Prev</a>
+  {{else}}
+    <span>Prev</span>
+  {{/if}}
+  <span>Page {{page}} of {{totalPages}}</span>
+  {{#if hasNext}}
+    <a href="/?page={{nextPage}}">Next</a>
+  {{else}}
+    <span>Next</span>
+  {{/if}}
+</div>
